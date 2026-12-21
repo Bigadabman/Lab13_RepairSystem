@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="f4f136f2-bf11-4f44-9969-968b0427d091">
+  <producedTypes>
+    <objectType typeId="cf97733b-7161-46e4-9cda-0a335e824b59" valueTypeId="46041ab0-44f2-4134-bd38-21e6f34b6ba8"/>
+    <refType typeId="aac93653-d7be-4987-b320-69156e767b3e" valueTypeId="f5846da8-b69d-4a46-bab6-eb190fd133f0"/>
+    <selectionType typeId="e488dff1-7e5a-4063-84dc-36b30d69125b" valueTypeId="5f7c0f47-36e1-48f1-91f2-64ca07db6664"/>
+    <listType typeId="7c268fab-156a-4281-8f51-d6279370c1fb" valueTypeId="9360fcde-47b3-4b0e-abe7-12db5e2cdcb0"/>
+    <managerType typeId="377ae145-4a87-4454-ba5c-385ce2339b68" valueTypeId="f02fc433-c433-4b87-a314-bd911748c5c5"/>
+  </producedTypes>
+  <name>СтатусыЗадач</name>
+  <synonym>
+    <key>ru</key>
+    <value>Статусы задач</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.СтатусыЗадач.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.СтатусыЗадач.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>25</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+</mdclass:Catalog>
