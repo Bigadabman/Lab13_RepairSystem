@@ -12,4 +12,7 @@
     </pages>
   </help>
   <includeInCommandInterface>true</includeInCommandInterface>
+  <content>Catalog.Исполнители</content>
+  <content>Catalog.Проекты</content>
+  <content>Catalog.СтатусыЗадач</content>
 </mdclass:Subsystem>
