@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="7f006652-6759-4454-ab60-6e8eff7a90fa">
+  <producedTypes>
+    <selectionType typeId="d4266b45-7440-48fb-a363-9d3524737839" valueTypeId="5519697b-02cd-4ecb-adaf-a487490a7340"/>
+    <listType typeId="b33a4756-8de6-41ae-87b0-1406b29e771a" valueTypeId="b1037409-f78a-4aa1-979d-327256a2b676"/>
+    <managerType typeId="48160054-9286-4e35-bab3-1d1962e9ebee" valueTypeId="b651fca4-6411-4c46-982c-6c78ac7d3604"/>
+    <recordSetType typeId="8df6d0a3-6486-4772-99b3-145c2abef428" valueTypeId="2a7e21ba-6118-4f77-9ea8-54c331c8de70"/>
+    <recordKeyType typeId="d3d2aeed-3bd4-4914-9d25-d32a72bf6dc2" valueTypeId="8ca49a57-bc57-4a19-95ff-d69532185b36"/>
+    <recordType typeId="c4860a1c-2843-48ed-84c7-cee36e18dd2e" valueTypeId="c6827851-468c-4d95-a796-f6879a0b2c3f"/>
+    <recordManagerType typeId="61ff96b7-d2fc-4737-9968-4ebca4bc8faa" valueTypeId="097b0e8f-eeb6-423f-acab-7320dcb3af5c"/>
+  </producedTypes>
+  <name>ИсторияСтатусов</name>
+  <synonym>
+    <key>ru</key>
+    <value>История статусов</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <informationRegisterPeriodicity>Second</informationRegisterPeriodicity>
+  <writeMode>RecorderSubordinate</writeMode>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <resources uuid="fe14b936-f0e7-4094-b78c-0e2aa35e0156">
+    <name>Статус</name>
+    <synonym>
+      <key>ru</key>
+      <value>Статус</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.СтатусыЗадач</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <dimensions uuid="da35bd0f-32ed-47d4-9559-29e93177cd8a">
+    <name>Задача</name>
+    <synonym>
+      <key>ru</key>
+      <value>Задача</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.ПостановкаЗадачи</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+</mdclass:InformationRegister>

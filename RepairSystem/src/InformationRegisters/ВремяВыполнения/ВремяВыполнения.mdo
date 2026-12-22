@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="8380cbd8-28c6-47e1-aaaf-10ee2df5a3fb">
+  <producedTypes>
+    <selectionType typeId="5f3a4f2e-1b5d-4fa9-912f-a63aa6800974" valueTypeId="4dbfe2b6-4a1b-456c-a2d1-3ae12847d5d3"/>
+    <listType typeId="2a5a540f-788c-4962-8f05-05e251f0852f" valueTypeId="e347077a-a1e3-4479-b4af-e824581047bd"/>
+    <managerType typeId="e43a4142-30c1-47cd-8f9e-c4d59be0010b" valueTypeId="4dc9d91e-669d-44a8-8a0b-3ae66bd81a57"/>
+    <recordSetType typeId="f927a085-85cf-4a5f-ab23-0356a1365334" valueTypeId="d8e74aea-cd86-4b2f-8923-c8bec3d03884"/>
+    <recordKeyType typeId="7f5385e1-7631-4ac2-b45b-2052c524bc4e" valueTypeId="64fbc941-097f-4c5f-a567-e2950055420d"/>
+    <recordType typeId="439de3c3-3ef5-42a4-a07d-a5f84c9e6629" valueTypeId="26a74294-3f75-44f5-a0bd-61dec0e86c15"/>
+    <recordManagerType typeId="62718a3b-352c-47bf-a7cd-a6058f6bd90d" valueTypeId="4435f865-c595-45a6-b55d-3be5f052ffe8"/>
+  </producedTypes>
+  <name>ВремяВыполнения</name>
+  <synonym>
+    <key>ru</key>
+    <value>Время выполнения</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <informationRegisterPeriodicity>Second</informationRegisterPeriodicity>
+  <writeMode>RecorderSubordinate</writeMode>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <resources uuid="b6e3a88d-0621-42c8-8839-f5fe1a0e68af">
+    <name>СекундНаВыполнение</name>
+    <synonym>
+      <key>ru</key>
+      <value>Секунд на выполнение</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <dimensions uuid="3fcc5208-7b3e-4a43-816e-d56ccb6f84f5">
+    <name>Задача</name>
+    <synonym>
+      <key>ru</key>
+      <value>Задача</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.ПостановкаЗадачи</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+</mdclass:InformationRegister>
