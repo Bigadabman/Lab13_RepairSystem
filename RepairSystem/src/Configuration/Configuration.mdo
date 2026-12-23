@@ -45,6 +45,7 @@
   <documents>Document.ОтчетОВыполнении</documents>
   <documents>Document.ПостановкаЗадачи</documents>
   <reports>Report.ЗагрузкаИсполнителей</reports>
+  <reports>Report.СводкаПоПроекту</reports>
   <informationRegisters>InformationRegister.ВремяВыполнения</informationRegisters>
   <informationRegisters>InformationRegister.ИсторияСтатусов</informationRegisters>
 </mdclass:Configuration>
