@@ -15,47 +15,51 @@
 			<field>Исполнитель</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Тема</dataPath>
-			<field>Тема</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Срок</dataPath>
-			<field>Срок</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Статус</dataPath>
-			<field>Статус</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Состояние</dataPath>
-			<field>Состояние</field>
+			<dataPath>АктивныхЗадач</dataPath>
+			<field>АктивныхЗадач</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Состояние</v8:content>
+					<v8:content>Активных задач</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Просрочено</dataPath>
+			<field>Просрочено</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Просрочено</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Срочных</dataPath>
+			<field>Срочных</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Срочных</v8:content>
 				</v8:item>
 			</title>
 		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ
-    ПостановкаЗадачи.Ссылка КАК Задача,
-    ПостановкаЗадачи.Исполнитель КАК Исполнитель,
-    ПостановкаЗадачи.Тема КАК Тема,
-    ПостановкаЗадачи.Срок КАК Срок,
-    ИсторияСтатусовСрезПоследних.Статус КАК Статус,
-    ВЫБОР
-        КОГДА ПостановкаЗадачи.Срок &lt; &amp;НаМомент
-            ТОГДА "Просроченная"
-        ИНАЧЕ "Активная"
-    КОНЕЦ КАК Состояние
+    Срез.Задача.Исполнитель КАК Исполнитель,
+    КОЛИЧЕСТВО(*) КАК АктивныхЗадач,
+    СУММА(ВЫБОР КОГДА Срез.Задача.Срок &lt; &amp;НаМомент
+        ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК Просрочено,
+    СУММА(ВЫБОР КОГДА Срез.Задача.Срочная
+        ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК Срочных
 ИЗ
-    Документ.ПостановкаЗадачи КАК ПостановкаЗадачи
-    ЛЕВОЕ СОЕДИНЕНИЕ
-        РегистрСведений.ИсторияСтатусов.СрезПоследних КАК ИсторияСтатусовСрезПоследних
-    ПО ИсторияСтатусовСрезПоследних.Задача =
-        ПостановкаЗадачи.Ссылка
+    РегистрСведений.ИсторияСтатусов.СрезПоследних(, ) КАК Срез
 ГДЕ
-    ИсторияСтатусовСрезПоследних.Статус.Наименование &lt;&gt; "Выполнена"</query>
+    Срез.Статус.Наименование &lt;&gt; "Выполнена"
+СГРУППИРОВАТЬ ПО
+    Срез.Задача.Исполнитель
+УПОРЯДОЧИТЬ ПО
+    Срез.Задача.Исполнитель.Наименование</query>
 	</dataSet>
 	<parameter>
 		<name>Период</name>
@@ -93,6 +97,11 @@
 		<dcsset:name>Основной</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Срочных</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
 			<dcsset:dataParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>НаМомент</dcscor:parameter>
