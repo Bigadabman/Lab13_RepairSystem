@@ -42,5 +42,9 @@
   <catalogs>Catalog.Исполнители</catalogs>
   <catalogs>Catalog.Проекты</catalogs>
   <catalogs>Catalog.СтатусыЗадач</catalogs>
+  <documents>Document.ОтчетОВыполнении</documents>
+  <documents>Document.ПостановкаЗадачи</documents>
   <reports>Report.ЗагрузкаИсполнителей</reports>
+  <informationRegisters>InformationRegister.ВремяВыполнения</informationRegisters>
+  <informationRegisters>InformationRegister.ИсторияСтатусов</informationRegisters>
 </mdclass:Configuration>
