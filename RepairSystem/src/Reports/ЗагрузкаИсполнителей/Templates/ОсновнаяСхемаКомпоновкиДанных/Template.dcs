@@ -15,51 +15,47 @@
 			<field>Исполнитель</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>АктивныхЗадач</dataPath>
-			<field>АктивныхЗадач</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Активных задач</v8:content>
-				</v8:item>
-			</title>
+			<dataPath>Тема</dataPath>
+			<field>Тема</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Просрочено</dataPath>
-			<field>Просрочено</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Просрочено</v8:content>
-				</v8:item>
-			</title>
+			<dataPath>Срок</dataPath>
+			<field>Срок</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Срочных</dataPath>
-			<field>Срочных</field>
+			<dataPath>Статус</dataPath>
+			<field>Статус</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Состояние</dataPath>
+			<field>Состояние</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Срочных</v8:content>
+					<v8:content>Состояние</v8:content>
 				</v8:item>
 			</title>
 		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ
-    Срез.Задача.Исполнитель КАК Исполнитель,
-    КОЛИЧЕСТВО(*) КАК АктивныхЗадач,
-    СУММА(ВЫБОР КОГДА Срез.Задача.Срок &lt; &amp;НаМомент
-        ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК Просрочено,
-    СУММА(ВЫБОР КОГДА Срез.Задача.Срочная
-        ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК Срочных
+    ПостановкаЗадачи.Ссылка КАК Задача,
+    ПостановкаЗадачи.Исполнитель КАК Исполнитель,
+    ПостановкаЗадачи.Тема КАК Тема,
+    ПостановкаЗадачи.Срок КАК Срок,
+    ИсторияСтатусовСрезПоследних.Статус КАК Статус,
+    ВЫБОР
+        КОГДА ПостановкаЗадачи.Срок &lt; &amp;НаМомент
+            ТОГДА "Просроченная"
+        ИНАЧЕ "Активная"
+    КОНЕЦ КАК Состояние
 ИЗ
-    РегистрСведений.ИсторияСтатусов.СрезПоследних(, ) КАК Срез
+    Документ.ПостановкаЗадачи КАК ПостановкаЗадачи
+    ЛЕВОЕ СОЕДИНЕНИЕ
+        РегистрСведений.ИсторияСтатусов.СрезПоследних КАК ИсторияСтатусовСрезПоследних
+    ПО ИсторияСтатусовСрезПоследних.Задача =
+        ПостановкаЗадачи.Ссылка
 ГДЕ
-    Срез.Статус.Наименование &lt;&gt; "Выполнена"
-СГРУППИРОВАТЬ ПО
-    Срез.Задача.Исполнитель
-УПОРЯДОЧИТЬ ПО
-    Срез.Задача.Исполнитель.Наименование</query>
+    ИсторияСтатусовСрезПоследних.Статус.Наименование &lt;&gt; "Выполнена"</query>
 	</dataSet>
 	<parameter>
 		<name>Период</name>
