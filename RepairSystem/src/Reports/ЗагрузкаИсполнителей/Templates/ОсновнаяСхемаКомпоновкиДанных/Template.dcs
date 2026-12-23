@@ -108,6 +108,13 @@
 				</dcsset:groupItems>
 				<dcsset:order>
 					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+				</dcsset:selection>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
 					<dcsset:item xsi:type="dcsset:OrderItemField">
 						<dcsset:field>Срок</dcsset:field>
 						<dcsset:orderType>Asc</dcsset:orderType>
@@ -122,10 +129,10 @@
 						<dcsset:field>Срок</dcsset:field>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>Статус</dcsset:field>
+						<dcsset:field>Состояние</dcsset:field>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>Состояние</dcsset:field>
+						<dcsset:field>Статус</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
 			</dcsset:item>
