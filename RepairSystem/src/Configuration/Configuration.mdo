@@ -42,4 +42,5 @@
   <catalogs>Catalog.Исполнители</catalogs>
   <catalogs>Catalog.Проекты</catalogs>
   <catalogs>Catalog.СтатусыЗадач</catalogs>
+  <reports>Report.ЗагрузкаИсполнителей</reports>
 </mdclass:Configuration>
