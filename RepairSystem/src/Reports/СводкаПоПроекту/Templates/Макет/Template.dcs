@@ -86,7 +86,7 @@
 		<valueType>
 			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Проекты</v8:Type>
 		</valueType>
-		<useRestriction>true</useRestriction>
+		<useRestriction>false</useRestriction>
 		<expression>ЗНАЧЕНИЕ(Справочник.Проекты.ПустаяСсылка)</expression>
 	</parameter>
 	<settingsVariant>
@@ -116,6 +116,12 @@
 					<dcsset:field>СекундНаВыполнение</dcsset:field>
 				</dcsset:item>
 			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Проект</dcscor:parameter>
+					<dcsset:userSettingID>6d108045-f72c-4ced-81c1-de6e23aa9aab</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
 			<dcsset:order>
 				<dcsset:item xsi:type="dcsset:OrderItemField">
 					<dcsset:field>Проект</dcsset:field>
