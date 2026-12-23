@@ -17,4 +17,6 @@
   <content>Catalog.СтатусыЗадач</content>
   <content>Document.ПостановкаЗадачи</content>
   <content>Document.ОтчетОВыполнении</content>
+  <content>Report.ЗагрузкаИсполнителей</content>
+  <content>Report.СводкаПоПроекту</content>
 </mdclass:Subsystem>

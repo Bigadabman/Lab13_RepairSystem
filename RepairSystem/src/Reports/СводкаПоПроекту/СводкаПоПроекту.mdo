@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="50cb6971-cfe2-4ea6-8172-bb6abd008231">
+  <producedTypes>
+    <objectType typeId="c41901b7-0190-452b-9e7d-0785deb2fa9d" valueTypeId="48b9d934-4412-49dc-b9dd-6970a63c42ed"/>
+    <managerType typeId="29e66457-35a4-4ece-85d6-fd27a75df1fa" valueTypeId="267299cc-9d9c-48bc-acac-a45b2e482e57"/>
+  </producedTypes>
+  <name>СводкаПоПроекту</name>
+  <synonym>
+    <key>ru</key>
+    <value>Сводка по проекту</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <mainDataCompositionSchema>Report.СводкаПоПроекту.Template.Макет</mainDataCompositionSchema>
+  <templates uuid="dc7b5e39-b7b3-4cfe-b9e0-b646a389a8fe">
+    <name>Макет</name>
+    <synonym>
+      <key>ru</key>
+      <value>Макет</value>
+    </synonym>
+    <templateType>DataCompositionSchema</templateType>
+  </templates>
+</mdclass:Report>
